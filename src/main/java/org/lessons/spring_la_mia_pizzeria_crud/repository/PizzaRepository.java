@@ -1,0 +1,15 @@
+package org.lessons.spring_la_mia_pizzeria_crud.repository;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.lessons.spring_la_mia_pizzeria_crud.model.Pizza;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface PizzaRepository extends JpaRepository<Pizza, Integer>{
+
+    public List<Pizza> findByDescrizioneContainingIgnoreCase(String descrizione);
+
+    public Optional<Pizza> findByNome(String nome);
+
+}

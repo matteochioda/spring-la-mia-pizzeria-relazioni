@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap CSS -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link th:rel="stylesheet" th:href="@{/webjars/bootstrap/5.1.3/css/bootstrap.min.css}" />
+    <link rel="stylesheet" href="app.css">
+
+    <title th:unless="${empty}" th:text="${pizza.nome}"></title>
+    <title th:if="${empty}">Pizza non trovata</title>
+</head>
+
+<body>
+    <nav th:replace="navbar :: navbar('Pizze')"></nav>
+    <div class="container" th:object="${pizza}">
+        <h1 text-ali class="mt-5 mb-5 text-center" th:text="*{nome}"></h1>
+        <dl>
+            <dt class="text-center">Descrizione:</dt>
+            <dd class="text-center mb-4" th:text="*{descrizione}"></dd>
+            <dt class="text-center">Foto</dt>
+            <dd class="text-center mb-4" th:text="*{foto}"></dd>
+            <dt class="text-center">Prezzo</dt>
+            <dd class="text-center" th:text="*{formattaPrezzo}"></dd>
+        </dl>
+    </div>
+    <div>
+        <h1 th:if="${empty}" text-ali class="mt-4 mb-3 text-center">Pizza non trovata</h1>
+    </div>
+
+    <!-- Bootstrap Bundle with Popper -->
+    <script th:src="@{/webjars/bootstrap/5.1.3/js/bootstrap.bundle.min.js}"></script>
+</body>
+
+</html>
