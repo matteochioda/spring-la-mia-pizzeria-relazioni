@@ -18,18 +18,80 @@
 <body>
     <nav th:replace="navbar :: navbar('Pizze')"></nav>
     <div class="container" th:object="${pizza}">
-        <h1 text-ali class="mt-5 mb-5 text-center" th:text="*{nome}"></h1>
-        <dl>
-            <dt class="text-center">Descrizione:</dt>
-            <dd class="text-center mb-4" th:text="*{descrizione}"></dd>
-            <dt class="text-center">Foto</dt>
-            <dd class="text-center mb-4" th:text="*{foto}"></dd>
-            <dt class="text-center">Prezzo</dt>
-            <dd class="text-center" th:text="*{formattaPrezzo}"></dd>
-        </dl>
-    </div>
-    <div>
-        <h1 th:if="${empty}" text-ali class="mt-4 mb-3 text-center">Pizza non trovata</h1>
+        <!-- nome pizza -->
+        <h1 text-ali class="mt-5 mb-5" th:text="*{nome}"></h1>
+        <hr/>
+        <!-- dettagli pizza -->
+        <div class="row">
+            <div class="col-8">
+                <dl>
+                    <dt>Descrizione:</dt>
+                    <dd class="" th:text="*{descrizione}"></dd>
+                    <dt>Foto</dt>
+                    <dd class="" th:text="*{foto}"></dd>
+                    <dt>Prezzo</dt>
+                    <dd th:text="*{formattaPrezzo}"></dd>
+                </dl>
+            </div>
+            <!-- ingredienti pizza -->
+            <div class="col-4">
+                <h4>Ingredienti</h3>
+                <ul>
+                    <li th:each="ing : *{ingredienti}" th:text="${ing.nomeIngrediente}"></li>
+                </ul>
+            </div>
+        </div>
+        <!-- offerte speciali -->
+        <hr />
+        <div class="row">
+            <div class="col-12">
+                <h3 class="mb-3">Offerte Speciali</h3>
+                <!-- dettagli offerte speciali -->
+                <table class="table table-light table-striped table-hover" th:if="${pizza.offertaSpeciale.size() > 0}">
+                    <thead>
+                        <tr>
+                            <td>Valida da</td>
+                            <td>Fino a</td>
+                            <td>Nome offerta</td>
+                            <td></td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="offertaSpeciale : ${pizza.offertaSpeciale}">
+                            <td th:text="${offertaSpeciale.dataDiInizio}"></td>
+                            <td th:text="${offertaSpeciale.dataDiFine}"></td>
+                            <td th:text="${offertaSpeciale.titolo}"></td>
+                            <td>
+                                <a class="btn btn-outline-primary" th:href="@{|/offertaSpeciale/edit/${offertaSpeciale.id}|}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325" />
+                                    </svg>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <!-- Aggiungi offerta -->
+                <a class="btn btn-outline-primary mb-4" th:href="@{/pizze/{id}/offertaSpeciale(id=${pizza.id})}">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus"
+                        viewBox="0 0 16 16">
+                        <path
+                            d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                    </svg>
+                    Nuova offerta speciale
+                </a>
+                <div th:unless="${pizza.offertaSpeciale.size() > 0}">
+                    <div class="alert alert-primary">
+                        Non ci sono offerte speciali per questa pizza.
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div>
+            <h1 th:if="${empty}" text-ali class="mt-4 mb-3 text-center">Pizza non trovata</h1>
+        </div>
     </div>
 
     <!-- Bootstrap Bundle with Popper -->

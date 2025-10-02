@@ -33,7 +33,7 @@
                     </div>
                 </th:block>
                 <div class="mb-3 d-flex justify-content-between">
-                    <a class="btn btn-primary" th:href="@{/pizze/create}">Aggiungi pizza
+                    <a class="btn btn-outline-success" th:href="@{/pizze/create}">Aggiungi pizza
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-lg"
                             viewBox="0 0 16 16">
                             <path fill-rule="evenodd"
@@ -52,7 +52,7 @@
                     </form>
                 </div>
 
-                <table class="table table-dark table-striped table-hover" th:if="${lista.size > 0}">
+                <table class="table table-light table-striped table-hover" th:if="${lista.size > 0}">
                     <thead>
                         <tr>
                             <th scope="col">ID</th>
@@ -60,7 +60,9 @@
                             <th scope="col">Descrizione</th>
                             <th scope="col">Foto</th>
                             <th scope="col">Prezzo</th>
-                            <th scope="col">Dettagli</th>
+                            <th></th> <!-- Header dettaglio -->
+                            <th></th> <!-- Header modifica -->
+                            <th></th> <!-- Header cancellazione -->
                         </tr>
                     </thead>
                     <tbody>
@@ -68,14 +70,37 @@
                             <th scope="row" th:text="${item.id}"></th>
                             <td th:text="${item.nome}"></td>
                             <td th:text="${item.descrizione}"></td>
-                            <td><a class="text-info" th:href="@{${item.foto}}">Visualizza Foto</a></td>
+                            <td><a class="text" th:href="@{${item.foto}}">Visualizza Foto</a></td>
                             <td th:text="${item.formattaPrezzo}"></td>
+                            <!-- colonna dettagli -->
                             <td>
-                                <a th:href="|/pizze/${item.id}|" class="btn btn-outline-light btn-sm">
+                                <a th:href="|/pizze/show/${item.id}|" class="btn btn-outline-primary btn-sm">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-fork-knife" viewBox="0 0 16 16">
                                         <path d="M13 .5c0-.276-.226-.506-.498-.465-1.703.257-2.94 2.012-3 8.462a.5.5 0 0 0 .498.5c.56.01 1 .13 1 1.003v5.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 .5-.5zM4.25 0a.25.25 0 0 1 .25.25v5.122a.128.128 0 0 0 .256.006l.233-5.14A.25.25 0 0 1 5.24 0h.522a.25.25 0 0 1 .25.238l.233 5.14a.128.128 0 0 0 .256-.006V.25A.25.25 0 0 1 6.75 0h.29a.5.5 0 0 1 .498.458l.423 5.07a1.69 1.69 0 0 1-1.059 1.711l-.053.022a.92.92 0 0 0-.58.884L6.47 15a.971.971 0 1 1-1.942 0l.202-6.855a.92.92 0 0 0-.58-.884l-.053-.022a1.69 1.69 0 0 1-1.059-1.712L3.462.458A.5.5 0 0 1 3.96 0z" />
                                     </svg>
                                 </a>
+                            </td>
+                            <!-- colonna modifica -->
+                            <td>
+                                <a th:href="|/pizze/edit/${item.id}|" class="btn btn-outline-primary btn-sm">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-fill"
+                                        viewBox="0 0 16 16">
+                                        <path
+                                            d="M12.854.146a.5.5 0 0 0-.707 0L10.5 1.793 14.207 5.5l1.647-1.646a.5.5 0 0 0 0-.708zm.646 6.061L9.793 2.5 3.293 9H3.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.207zm-7.468 7.468A.5.5 0 0 1 6 13.5V13h-.5a.5.5 0 0 1-.5-.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.5-.5V10h-.5a.5.5 0 0 1-.175-.032l-.179.178a.5.5 0 0 0-.11.168l-2 5a.5.5 0 0 0 .65.65l5-2a.5.5 0 0 0 .168-.11z" />
+                                    </svg>
+                                </a>
+                            </td>
+                            <!-- colonna cancellazione -->
+                            <td>
+                                <form th:action="@{/pizze/delete/{id}(id=${item.id})}" method="post">
+                                    <button class="btn btn-outline-danger btn-sm" type="submit" id="submitButton" onclick="return confirm('Vuoi confermare la cancellazione?')">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash-fill"
+                                            viewBox="0 0 16 16">
+                                            <path
+                                                d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0" />
+                                        </svg>
+                                    </button>
+                                </form> 
                             </td>
                         </tr>
                     </tbody>
